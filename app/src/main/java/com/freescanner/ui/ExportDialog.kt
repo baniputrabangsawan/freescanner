@@ -146,10 +146,10 @@ internal fun ExportDialog(
     }, confirmButton = {
         Column(Modifier.fillMaxWidth()) {
             Button(onClick = { export(ExportAction.SAVE) }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(when {
-                    format == ExportFormat.JPEG || format == ExportFormat.LONG_IMAGE -> "Simpan ke galeri"
-                    pdf -> "Simpan PDF ke HP"
-                    else -> "Simpan ke HP"
+                Text(when (format) {
+                    ExportFormat.JPEG, ExportFormat.LONG_IMAGE -> "Simpan ke galeri"
+                    // Other formats go through the system picker, which also offers Drive.
+                    else -> "Simpan ${format.label}"
                 })
             }
             TextButton(onClick = { export(ExportAction.SHARE) }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Bagikan") }

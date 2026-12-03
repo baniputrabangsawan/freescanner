@@ -462,7 +462,8 @@ internal class AppViewModel(application: Application, private val saved: SavedSt
             val files = pendingExportFiles()
             if (directory) exporter.saveFiles(files, destination) else exporter.copyTo(files.single(), destination)
             saved["exportFiles"] = null
-            report("Disimpan ke HP")
+            // The destination can be a cloud provider (Drive, Nextcloud) through SAF, not only local storage.
+            report("Dokumen disimpan ke lokasi yang dipilih")
         }
     }
 

@@ -98,7 +98,7 @@ class DocumentSaveTest {
             document.pages.forEachIndexed { index, page -> assertTrue(originalBytes[index].contentEquals(repository.sourceFile(page).readBytes())) }
 
             compose.onNodeWithText("Ekspor").performClick()
-            compose.onNodeWithText("Simpan PDF ke HP").assertIsDisplayed().performClick()
+            compose.onNodeWithText("Simpan PDF").assertIsDisplayed().performClick()
             compose.waitUntil(15_000) { pickerCalls.get() == 1 && model.state.value.busy == null }
             assertPdfOrder(File(app.cacheDir, "exports").walkTopDown().single { it.isFile && it.name == "$title.pdf" })
             compose.onNodeWithTag("document-page-${document.pages.last().id}").performScrollTo().performClick()
